@@ -2,11 +2,11 @@
 
 Research project for the *Proiect de cercetare* course (Babeș-Bolyai University, Faculty of Mathematics and Computer Science): classification of normal samples and lymphoma subtypes from DNA methylation data produced with different technologies (methylation arrays, RRBS, WGBS, EM-seq).
 
-Author: Diana Timiș. Supervisor: Maria-Iuliana Bocicor.
+Author: Diana Timiș.
 
 ## Relation to the baseline pipeline
 
-The methodology builds on a baseline pipeline developed in the research group of the supervisor (Twist filtering, DMR identification, feature selection, classification), which is not yet published. This repository contains an independent implementation of that pipeline, written from scratch as a Python package, together with the extensions proposed in this project: a common format for multi-platform data, cross-platform harmonization, region-based features and leakage-free evaluation.
+The methodology builds on an existing baseline pipeline (Twist filtering, DMR identification, feature selection, classification), which is not yet published. This repository contains an independent implementation of that pipeline, written from scratch as a Python package, together with the extensions proposed in this project: a common format for multi-platform data, cross-platform harmonization, region-based features and leakage-free evaluation.
 
 ## Structure
 
@@ -30,9 +30,15 @@ src/lymphdecoder/
   experiments.py              experiments E0-E5 of the case study
   utils/reproducibility.py    seeds and record of each run (config, commit, versions)
 scripts/process_datasets.py   converts, filters and describes all datasets
-scripts/run_experiments.py    runs the experiments of the case study
+scripts/run_experiments.py    runs the experiments E0-E5 of the case study
+scripts/leave_one_dataset_out.py           E6: training without a dataset, testing on it
+scripts/confidence_intervals_and_tests.py  bootstrap intervals and McNemar tests of E4/E5
+scripts/illustrative_example.py            step-by-step example on artificial data
+scripts/prepare_gse276853.py               450K subset of GSE276853 with probe coordinates
+scripts/prepare_gse259312.py               splits the GSE259312 rate table into one file per sample
 configs/                      example configuration files
 tests/                        unit tests (pytest)
+paper/article/                the article (LaTeX source, bibliography, figures, PDF)
 ```
 
 ## Processing the datasets
@@ -47,7 +53,7 @@ The command writes one common-format file per sample, filtered by the Twist pane
 
 ## Experiments
 
-The experiments of the case study are described in one YAML file (see `configs/case_study_experiments.yaml`; `configs/validation_experiments.yaml` is the template for the full dataset, including E0):
+The experiments of the case study are described in one YAML file (see `configs/case_study_experiments.yaml`; `configs/validation_experiments.yaml` is the template for the validation on larger data, including E0):
 
 | Experiment | Question |
 |---|---|
@@ -57,9 +63,13 @@ The experiments of the case study are described in one YAML file (see `configs/c
 | E3 | Do the samples group by class, or by platform and sample type? |
 | E4 | Which feature extraction strategy works best (DMRs on bins, CpG islands, promoters)? |
 | E5 | How much does information leakage overestimate the performance? |
+| E6 | Does a model trained on some datasets recognize the same class in a held-out dataset? |
 
 ```bash
 python scripts/run_experiments.py configs/case_study_experiments.yaml all
+python scripts/leave_one_dataset_out.py configs/case_study_experiments.yaml
+python scripts/confidence_intervals_and_tests.py
+python scripts/illustrative_example.py
 ```
 
 Each experiment writes its tables, figures and a `run.json` (configuration, git commit, package versions) to `results/<experiment>/`.
@@ -69,6 +79,26 @@ The annotations for E4 are the UCSC hg38 tables `cpgIslandExt.txt.gz` and `ncbiR
 Arrays measure far fewer CpGs than sequencing, so the minimum number of CpGs per region (`min_cpgs`) can be set per platform.
 
 The raw and processed data are not stored in the repository.
+
+## Case study
+
+The case study uses 38 public samples from four GEO datasets and three platforms: 22 DLBCL (11 on RRBS from GSE66329 and 11 on 450K arrays from GSE276853), 5 T-cell lymphomas (RRBS, GSE214980) and 11 plasma controls (WGBS, GSE164600); one control with very low coverage is excluded after quality control. The array samples are prepared with `scripts/prepare_gse276853.py` (probe coordinates from the Illumina manifest GPL13534, hg19, lifted to hg38). GSE259312 (EM-seq plasma) was considered but not used: its rate table appears to encode unmeasured positions as 0.
+
+Main results (nested cross-validation, 5 outer folds):
+
+| Strategy | Macro F1 | Correct (of 38) |
+|---|---|---|
+| DMRs on 1000-bp bins | 0.76 ± 0.21 | 32 |
+| DMRs on CpG islands | 0.66 ± 0.15 | 30 |
+| DMRs on promoters | 0.88 ± 0.15 | 35 |
+| All CpG islands | 0.73 ± 0.21 | 30 |
+
+- CpG islands are the regions shared best by the platforms (Jaccard 0.80–0.86); the array measures only about 4,000 bins with enough CpGs.
+- The differences between strategies are not statistically significant (bootstrap intervals about 0.25 wide; McNemar p ≥ 0.38).
+- E6: DMRs on CpG islands or promoters trained on sequencing data recognize all 11 array DLBCL samples; when DLBCL is present in training only on the array, the RRBS DLBCL samples are predicted as T-cell lymphoma, the only lymphoma on RRBS in training.
+- The leaky protocol does not inflate the estimate on these strongly separated classes.
+
+The full analysis is in `paper/article/`.
 
 ## Common format
 
