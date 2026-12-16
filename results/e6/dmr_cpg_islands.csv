@@ -1,0 +1,3 @@
+strategy,held_out,class,platform,samples,correct,accuracy,predicted,n_dmrs
+DMR CpG islands,GSE276853,DLBCL,array_450k,11,11,1.0,DLBCL: 11,4129
+DMR CpG islands,GSE66329,DLBCL,rrbs,11,0,0.0,T-cell lymphoma: 11,5269

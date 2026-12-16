@@ -1,0 +1,3 @@
+strategy,held_out,class,platform,samples,correct,accuracy,predicted,n_dmrs
+DMR promoters,GSE276853,DLBCL,array_450k,11,11,1.0,DLBCL: 11,5714
+DMR promoters,GSE66329,DLBCL,rrbs,11,1,0.09090909090909091,DLBCL: 1; Normal: 1; T-cell lymphoma: 9,7992
