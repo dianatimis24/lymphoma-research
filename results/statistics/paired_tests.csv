@@ -1,0 +1,6 @@
+run,reference,macro_f1_difference,difference_low,difference_high,correct_only_reference,correct_only_run,mcnemar_p
+e4/all_cpg_islands,e4/dmr_bins,0.004208754208754217,-0.13979846822810202,0.1679487179487179,2,2,1.0
+e4/dmr_cpg_islands,e4/dmr_bins,-0.20370370370370372,-0.45177045177045183,0.04432900432900433,6,2,0.2890625
+e4/dmr_promoters,e4/dmr_bins,-0.0011449902754251395,-0.18285714285714294,0.18285714285714294,2,2,1.0
+e5/leakage_free,e4/dmr_bins,0.0,0.0,0.0,0,0,1.0
+e5/leaky,e4/dmr_bins,-0.016344605475040352,-0.03728477641521111,0.0,0,0,1.0
