@@ -1,14 +1,14 @@
 {
   "config": {
-    "regions": "bins",
+    "regions": "cpg_islands",
     "n_regions": 5000,
     "method": "umap"
   },
   "run": {
-    "git_commit": "597258b-dirty",
-    "date": "2026-11-17T21:26:47",
+    "git_commit": "d31f6f3-dirty",
+    "date": "2026-12-16T10:12:35",
     "python": "3.14.4",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "packages": {
       "numpy": "2.5.4",
       "pandas": "3.1.1",
@@ -20,26 +20,26 @@
     {
       "grouping": "class",
       "n_groups": 3,
-      "silhouette": 0.3220399578653449,
-      "ari": 0.2240564912448113
+      "silhouette": 0.20601598386135517,
+      "ari": 0.3538203446698185
     },
     {
       "grouping": "platform",
-      "n_groups": 2,
-      "silhouette": 0.2771985223962132,
-      "ari": 0.06570148672336558
+      "n_groups": 3,
+      "silhouette": 0.1506980884206958,
+      "ari": 0.3274088248062277
     },
     {
       "grouping": "sample_type",
       "n_groups": 2,
-      "silhouette": 0.2771985223962132,
-      "ari": 0.06570148672336558
+      "silhouette": 0.21513619126588615,
+      "ari": 0.18105988016809862
     },
     {
       "grouping": "dataset",
-      "n_groups": 3,
-      "silhouette": 0.3220399578653449,
-      "ari": 0.2240564912448113
+      "n_groups": 4,
+      "silhouette": 0.1221258164064488,
+      "ari": 0.3598329954297103
     }
   ]
 }

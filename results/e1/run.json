@@ -3,10 +3,10 @@
     "min_cpgs": 100000
   },
   "run": {
-    "git_commit": "597258b-dirty",
-    "date": "2026-11-17T21:25:09",
+    "git_commit": "d31f6f3-dirty",
+    "date": "2026-12-16T10:12:02",
     "python": "3.14.4",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "packages": {
       "numpy": "2.5.4",
       "pandas": "3.1.1",
@@ -14,6 +14,6 @@
       "xgboost": "3.4.1"
     }
   },
-  "n_samples": 27,
-  "n_flagged": 0
+  "n_samples": 38,
+  "n_flagged": 1
 }

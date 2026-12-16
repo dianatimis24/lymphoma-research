@@ -15,10 +15,10 @@
     "seed": 42
   },
   "run": {
-    "git_commit": "597258b-dirty",
-    "date": "2026-11-17T21:32:21",
+    "git_commit": "874e061-dirty",
+    "date": "2026-12-16T10:31:48",
     "python": "3.14.4",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "packages": {
       "numpy": "2.5.4",
       "pandas": "3.1.1",
@@ -27,16 +27,16 @@
     }
   },
   "summary": {
-    "macro_f1_mean": 0.8882539682539683,
-    "macro_f1_std": 0.16903681312806335,
-    "mcc_mean": 0.8962341845007608,
-    "mcc_std": 0.1421426975859429,
-    "balanced_accuracy_mean": 0.9,
-    "balanced_accuracy_std": 0.14907119849998599,
-    "accuracy_mean": 0.9266666666666667,
-    "accuracy_std": 0.10110500592068732,
-    "n_dmrs_mean": 5860.6,
-    "n_dmrs_std": 293.889945387725,
-    "feature_stability": 0.059221164484322374
+    "macro_f1_mean": 0.8769023569023568,
+    "macro_f1_std": 0.15179054657741048,
+    "mcc_mean": 0.8682028248519356,
+    "mcc_std": 0.12148640389920769,
+    "balanced_accuracy_mean": 0.8777777777777779,
+    "balanced_accuracy_std": 0.13833221775543036,
+    "accuracy_mean": 0.9214285714285714,
+    "accuracy_std": 0.07209510442209412,
+    "n_dmrs_mean": 6871.0,
+    "n_dmrs_std": 495.124731759584,
+    "feature_stability": 0.10682512982262113
   }
 }

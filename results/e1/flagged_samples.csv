@@ -1,1 +1,2 @@
 sample_id,too_few_cpgs,low_coverage,outlier_mean,outlier_fraction_100,outlier_fraction_0,reason
+GSE276853/4108101,False,False,False,False,True,outlier_fraction_0
