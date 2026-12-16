@@ -20,3 +20,6 @@ paper/**/*.blg
 paper/**/*.log
 paper/**/*.out
 paper/**/*.pdf
+
+/results_27/
+commit_history*.txt
