@@ -39,7 +39,7 @@ e2:
   regions: [bins, cpg_islands, promoters]
 
 e3:
-  regions: bins
+  regions: cpg_islands
   min_sample_fraction: 0.8
   top_variance: 5000
   method: umap

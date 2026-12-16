@@ -29,3 +29,23 @@ datasets:
     sample_type: plasma
     min_coverage: 1
     exclude: [GSM5014705_CTRL11]
+
+  - name: GSE276853
+    reader: matrix
+    file: ../data/raw/GSE276853/GSE276853_DLBCL_hg19.tsv
+    reader_params: {chr_col: chr, base_col: pos, scale: fraction}
+    platform: array_450k
+    sample_type: tissue
+    liftover: ../data/reference/hg19ToHg38.over.chain.gz
+    samples:
+      "4101316": DLBCL
+      "4102009": DLBCL
+      "4104105": DLBCL
+      "4105746": DLBCL
+      "4107137": DLBCL
+      "4107559": DLBCL
+      "4107990": DLBCL
+      "4108101": DLBCL
+      "4109808": DLBCL
+      "4111326": DLBCL
+      "4113140": DLBCL
