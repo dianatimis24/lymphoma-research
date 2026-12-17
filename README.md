@@ -72,7 +72,7 @@ python scripts/confidence_intervals_and_tests.py
 python scripts/illustrative_example.py
 ```
 
-Each experiment writes its tables, figures and a `run.json` (configuration, git commit, package versions) to `results/<experiment>/`.
+Each experiment writes its tables, figures and a `run.json` (configuration, git commit, package versions) to `results/<experiment>/`. `scripts/confidence_intervals_and_tests.py` writes to `results/statistics/` and `scripts/illustrative_example.py` to `results/illustrative_example/`.
 
 The annotations for E4 are the UCSC hg38 tables `cpgIslandExt.txt.gz` and `ncbiRefSeq.txt.gz` from <https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/>.
 
@@ -99,6 +99,18 @@ Main results (nested cross-validation, 5 outer folds):
 - The leaky protocol does not inflate the estimate on these strongly separated classes.
 
 The full analysis is in `paper/article/`.
+
+## Article
+
+The article follows the author guidelines of *Studia Universitatis Babeș-Bolyai, Informatica* (LaTeX class `amsart`, 11 pt, at most 16 pages, AMS 2010 and ACM 1998 classifications, `acm` bibliography style). The folder `paper/article/` contains the LaTeX source, the bibliography, the figures, the Studia package provided by the journal and the compiled PDF. To compile it:
+
+```bash
+cd paper/article
+pdflatex lymphoma_methylation_article
+bibtex lymphoma_methylation_article
+pdflatex lymphoma_methylation_article
+pdflatex lymphoma_methylation_article
+```
 
 ## Common format
 
